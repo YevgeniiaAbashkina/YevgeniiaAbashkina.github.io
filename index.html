@@ -34,10 +34,10 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
                 <ul>
-                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a class="active" href="index.html" aria-current="page" data-spy="home">Home</a></li>
                     <li class="has-sub">
-                        <button class="nav-link" type="button" aria-expanded="false">Projects<span class="caret"
-                                aria-hidden="true"></span></button>
+                        <a href="web-development.html" class="nav-link" type="button" aria-expanded="false">Projects<span class="caret"
+                                aria-hidden="true"></span></a>
                         <ul class="sub-nav">
                             <li><a href="web-development.html"><span data-lang="de">Technische Umsetzung &amp;
                                         Webentwicklung</span><span data-lang="en">Technical Implementation &amp; Web
@@ -47,7 +47,7 @@
                                         Development</span></a></li>
                         </ul>
                     </li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact" data-spy="contact">Contact</a></li>
                     <li>
                         <div class="lang-switch" role="group" aria-label="Sprache / Language">
                             <button type="button" data-set-lang="de" aria-pressed="true">DE</button>

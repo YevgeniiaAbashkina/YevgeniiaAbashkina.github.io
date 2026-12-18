@@ -236,8 +236,18 @@ html[lang="en"] [data-lang="de"] {
 }
 
 .main-nav a:hover::after,
-.main-nav a[aria-current="page"]::after,
 .main-nav button.nav-link:hover::after {
+    right: 0;
+}
+
+/* Active menu item: red text + full underline */
+.main-nav a.active,
+.main-nav button.nav-link.active {
+    color: var(--red);
+}
+
+.main-nav a.active::after,
+.main-nav button.nav-link.active::after {
     right: 0;
 }
 
@@ -312,6 +322,13 @@ html[lang="en"] [data-lang="de"] {
     color: var(--red);
     background: var(--cream);
     padding-left: 30px !important;
+}
+
+/* Active dropdown item: red text with a red marker on the left */
+.sub-nav a.active {
+    color: var(--red);
+    background: var(--cream);
+    box-shadow: inset 2px 0 0 var(--red);
 }
 
 /* Language switch */
@@ -426,6 +443,13 @@ html[lang="en"] [data-lang="de"] {
     .sub-nav a:hover {
         background: none;
         padding-left: 0 !important;
+    }
+
+    .sub-nav a.active {
+        background: none;
+        box-shadow: none;
+        padding-left: 12px !important;
+        border-left: 2px solid var(--red);
     }
 
     .nav-open .nav-toggle span:nth-child(1) {

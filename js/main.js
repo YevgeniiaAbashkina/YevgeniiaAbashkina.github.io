@@ -84,6 +84,19 @@
 
   window.addEventListener("resize", updateSlideButtons);
 
+  /* ---------- Active menu item on the home page (scroll spy) ---------- */
+  const spyHome = document.querySelector('[data-spy="home"]');
+  const spyContact = document.querySelector('[data-spy="contact"]');
+  const contactSection = document.getElementById("contact");
+
+  if (spyHome && spyContact && contactSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      const atContact = entry.isIntersecting;
+      spyContact.classList.toggle("active", atContact);
+      spyHome.classList.toggle("active", !atContact);
+    }, { rootMargin: "-40% 0px -40% 0px" }).observe(contactSection);
+  }
+
   /* ---------- Back to top ---------- */
   const toTop = document.querySelector(".to-top");
   if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
