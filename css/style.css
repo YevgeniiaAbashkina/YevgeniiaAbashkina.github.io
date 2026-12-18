@@ -56,6 +56,8 @@ Yevheniia Abashkina – Portfolio
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-h);
+    /* Safety net against horizontal scrolling (sticky header keeps working) */
+    overflow-x: hidden;
 }
 
 body {
@@ -68,6 +70,7 @@ body {
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    overflow-wrap: break-word;
 }
 
 ::selection {
@@ -134,10 +137,6 @@ html[lang="en"] [data-lang="de"] {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transition: box-shadow .3s;
-}
-
-.has-shadow {
-    overflow-x: hidden;
 }
 
 .has-shadow .site-header {
@@ -378,15 +377,16 @@ html[lang="en"] [data-lang="de"] {
         inset: var(--header-h) 0 0 0;
         background: var(--cream);
         padding: 40px var(--gutter);
-        transform: translateX(100%);
+        /* Hidden via clip-path (not translateX) so it never widens the page */
+        clip-path: inset(0 0 0 100%);
         visibility: hidden;
-        transition: transform .35s var(--ease), visibility .35s;
+        transition: clip-path .35s var(--ease), visibility .35s;
         overflow-y: auto;
     }
 
     .nav-open .main-nav {
         min-height: calc(100vh - 76px);
-        transform: none;
+        clip-path: inset(0);
         visibility: visible;
         z-index: 999;
     }
@@ -439,6 +439,16 @@ html[lang="en"] [data-lang="de"] {
     .nav-open .nav-toggle span:nth-child(3) {
         transform: translateY(-8px) rotate(-45deg);
     }
+}
+
+/* Long words (e.g. "Datenschutzerklärung") wrap with a hyphen on small screens */
+.display-title,
+.section-label,
+.project h3,
+.legal h2 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
 }
 
 /* ---------- Hero ---------- */
@@ -562,7 +572,7 @@ html[lang="en"] [data-lang="de"] {
     font-weight: 300;
     color: var(--red);
     text-transform: uppercase;
-    font-size: clamp(32px, 3.6vw, 66px);
+    font-size: clamp(28px, 3.6vw, 66px);
     line-height: 1.08;
     letter-spacing: .005em;
 }
@@ -786,7 +796,7 @@ html[lang="en"] [data-lang="de"] {
     position: absolute;
     top: 50%;
     height: 1px;
-    width: 100vw;
+    width: 50vw;
     background: var(--line);
     z-index: 0;
 }
@@ -951,6 +961,8 @@ html[lang="en"] [data-lang="de"] {
 
 .contact-links a {
     display: inline-flex;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: 10px;
     padding: 14px 26px;
